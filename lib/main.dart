@@ -1,7 +1,7 @@
-import 'package:bhagavadgita/auth/forgotpassword.dart';
-import 'package:bhagavadgita/auth/otpscreen.dart';
+
 import 'package:bhagavadgita/auth/registrationscreen.dart';
-import 'package:bhagavadgita/auth/splashscreen.dart';
+import 'package:bhagavadgita/bottomnav/bottomnav.dart';
+import 'package:bhagavadgita/bottomnav/mainscreen.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 
@@ -42,9 +42,9 @@ class MyApp extends StatelessWidget {
          locale: DevicePreview.locale(context),
 
       builder: DevicePreview.appBuilder,
-      home:
-     // RegistrationScreen(),
-      const SplashScreen(),
+      home:MainScreen(),
+     //RegistrationScreen(),
+     // const HomeScreen(),
       
     );
   }

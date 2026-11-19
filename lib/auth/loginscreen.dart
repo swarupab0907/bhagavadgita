@@ -1,6 +1,8 @@
 import 'package:bhagavadgita/appcolors/colors.dart';
 import 'package:bhagavadgita/auth/forgotpassword.dart';
 import 'package:bhagavadgita/auth/registrationscreen.dart';
+import 'package:bhagavadgita/bottomnav/bottomnav.dart';
+import 'package:bhagavadgita/bottomnav/mainscreen.dart';
 import 'package:bhagavadgita/reusablewidgets/customtextformfeild.dart';
 import 'package:bhagavadgita/reusablewidgets/custonbutton.dart';
 import 'package:bhagavadgita/reusablewidgets/logowidget.dart';
@@ -117,12 +119,11 @@ void dispose() {
                         ),
                       );
 
-                //           Navigator.push(
-                //         context,
-                //         MaterialPageRoute(
-                //           builder: (context) => LoginScreen(),
-                //         ),
-                // );
+                         Navigator.pushReplacement(
+  context,
+  MaterialPageRoute(
+    builder: (context) =>MainScreen())
+);
                 }
                                         }, fontSize:20, borderRadius:25,
                                         ),

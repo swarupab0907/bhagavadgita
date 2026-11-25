@@ -1,5 +1,6 @@
 
 import 'package:bhagavadgita/appcolors/colors.dart';
+import 'package:bhagavadgita/bottomnav/mainscreen.dart';
 import 'package:bhagavadgita/reusablewidgets/custonbutton.dart';
 import 'package:flutter/material.dart';
 
@@ -143,15 +144,14 @@ TextEditingController controller4=TextEditingController();
                 ),
               );
                         snackBar.closed.then((reason) {
-              if (!mounted) return;
-                          
-              // Navigator.pushReplacement(
-              //   // ignore: use_build_context_synchronously
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (context) => const BottomNav(initialIndex: 0,),
-              //   ),
-              // );
+              if (!mounted) return; 
+              Navigator.pushReplacement(
+                // ignore: use_build_context_synchronously
+                context,
+                MaterialPageRoute(
+                  builder: (context) => MainScreen(),
+                ),
+              );
                           }
                           );
              }, fontSize:20, borderRadius:20)

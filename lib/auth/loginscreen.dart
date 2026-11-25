@@ -1,5 +1,6 @@
 import 'package:bhagavadgita/appcolors/colors.dart';
 import 'package:bhagavadgita/auth/forgotpassword.dart';
+import 'package:bhagavadgita/auth/otpscreen.dart';
 import 'package:bhagavadgita/auth/registrationscreen.dart';
 import 'package:bhagavadgita/bottomnav/bottomnav.dart';
 import 'package:bhagavadgita/bottomnav/mainscreen.dart';
@@ -122,7 +123,7 @@ void dispose() {
                          Navigator.pushReplacement(
   context,
   MaterialPageRoute(
-    builder: (context) =>MainScreen())
+    builder: (context) =>OtpScreen())
 );
                 }
                                         }, fontSize:20, borderRadius:25,

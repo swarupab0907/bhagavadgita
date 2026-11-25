@@ -14,10 +14,10 @@ class BottomNavigationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 80,
+      height:70,
       margin:EdgeInsets.all(10),
       decoration: BoxDecoration(color:AppColors.cardBackground,borderRadius: BorderRadius.circular(20),
-        border: Border.all(color:AppColors.button,width: 2),
+        border: Border.all(color:AppColors.button,width:3),
 
         boxShadow: [
           BoxShadow( color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 3),),
@@ -52,7 +52,7 @@ class BottomNavigationWidget extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration( shape: BoxShape.circle,
               color: isSelected
-                  ? AppColors.button
+                  ? const Color.fromARGB(255, 186, 97, 172)
                   : Colors.transparent,
             ),
             child: Icon(icon,size: 24, color: isSelected
@@ -64,7 +64,7 @@ class BottomNavigationWidget extends StatelessWidget {
           Text(label,style: TextStyle(fontSize: 15,
           color: isSelected
                    ? AppColors.primary
-                  : const Color.fromARGB(255, 235, 179, 227),
+                   : const Color.fromARGB(255, 235, 179, 227),
               fontWeight: isSelected
                   ? FontWeight.bold
                   : FontWeight.normal,

@@ -1,7 +1,13 @@
 
 import 'package:bhagavadgita/auth/registrationscreen.dart';
+import 'package:bhagavadgita/auth/splashscreen.dart';
 import 'package:bhagavadgita/bottomnav/bottomnav.dart';
 import 'package:bhagavadgita/bottomnav/mainscreen.dart';
+import 'package:bhagavadgita/chapters/allchapetersscreen.dart';
+import 'package:bhagavadgita/chapters/allchaptersinside.dart';
+import 'package:bhagavadgita/myprofilescreens/editprofile.dart';
+import 'package:bhagavadgita/resource/resource.dart';
+import 'package:bhagavadgita/slokas/chaptersinsideslokas1.dart';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 
@@ -42,7 +48,15 @@ class MyApp extends StatelessWidget {
          locale: DevicePreview.locale(context),
 
       builder: DevicePreview.appBuilder,
-      home:MainScreen(),
+      home:
+      //AllChptersInsideScreen(chapterNumber: 1, chapterName:'Arjuna Vishada Yoga', totalSlokas:47)
+      //ChaptersInSideClokas()
+     //ChaptersScreen()
+     //ResourcesScreen(),
+      //SlokaDetailScreen(chapterNumber: 1,chapterName: 'Arjuna Vishada Yoga', totalSlokas:47,),
+      //EditProfileScreen()
+    //SplashScreen(),
+      MainScreen(),
      //RegistrationScreen(),
      // const HomeScreen(),
       

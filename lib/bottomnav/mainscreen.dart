@@ -1,7 +1,10 @@
+
 import 'package:bhagavadgita/bottomnav/bottomnav.dart';
 import 'package:bhagavadgita/bottomnav/homescreen.dart';
+import 'package:bhagavadgita/bottomnav/profilescreen.dart';
+import 'package:bhagavadgita/chapters/allchapetersscreen.dart';
+import 'package:bhagavadgita/slokas/chaptersinsideslokas1.dart';
 import 'package:flutter/material.dart';
-
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -14,16 +17,48 @@ class _MainScreenState extends State<MainScreen> {
 
   int selectedIndex = 0;
 
-  final List<Widget> screens = [
-  const HomeScreen(),
-  const ChaptersScreen(),
-  const SlokamScreen(),
-  const ProfileScreen(),
-];
+   void navigateToTab(int index) {
+    setState(() {
+      selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
 
+    final List<Widget> screens = [
+      HomeScreen(
+        onChaptersTap: () {
+          navigateToTab(1);
+        },
+      ),
+ChaptersScreen(
+  onHomeTap: () {
+    setState(() {
+      selectedIndex = 0;
+    });
+  },
+),
+      // ChaptersScreen(
+      //   onHomeTap: () {
+      //     navigateToTab(0);
+      //   }, onBackTap: () {  },
+      // ),
+
+      ChaptersInSideClokas(
+        onBackTap: () {
+          navigateToTab(1);
+        },
+      ),
+
+    ProfileScreen(
+  onBackTap: () {
+    navigateToTab(2);
+  },
+),
+    ];
+
+    return Scaffold(
       body: IndexedStack(
         index: selectedIndex,
         children: screens,
@@ -31,54 +66,9 @@ class _MainScreenState extends State<MainScreen> {
 
       bottomNavigationBar: BottomNavigationWidget(
         selectedIndex: selectedIndex,
-
         onTap: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
+          navigateToTab(index);
         },
-      ),
-    );
-  }
-}
-
-// Temporary Chapters Screen
-class ChaptersScreen extends StatelessWidget {
-  const ChaptersScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Chapters Screen'),
-      ),
-    );
-  }
-}
-
-// Temporary Slokam Screen
-class SlokamScreen extends StatelessWidget {
-  const SlokamScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Slokam Screen'),
-      ),
-    );
-  }
-}
-
-// Temporary Profile Screen
-class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Profile Screen'),
       ),
     );
   }

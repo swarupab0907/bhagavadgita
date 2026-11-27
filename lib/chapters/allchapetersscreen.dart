@@ -1,5 +1,6 @@
 import 'package:bhagavadgita/appcolors/colors.dart';
 import 'package:bhagavadgita/bottomnav/homescreen.dart';
+import 'package:bhagavadgita/bottomnav/mainscreen.dart';
 import 'package:bhagavadgita/chapters/allchaptersinside.dart';
 import 'package:bhagavadgita/reusablewidgets/textwidget.dart';
 import 'package:flutter/material.dart';
@@ -140,11 +141,13 @@ class _ChaptersScreenState extends State<ChaptersScreen> {
       child: Stack(
         children: [
           Positioned(
-            left: 20,
-            top: 40,
+            left: 10,
+            top: 20,
             child: IconButton(
-  onPressed: widget.onHomeTap,
-  icon: const Icon(Icons.arrow_back),
+  onPressed:(){
+Navigator.push(context, MaterialPageRoute(builder: (context)=>MainScreen()));
+  },
+  icon: const Icon(Icons.arrow_back,color: Colors.black,),
             )),
           Positioned(
             left: 90,

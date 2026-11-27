@@ -14,11 +14,7 @@ class VideosAndTalks extends StatefulWidget {
 
 class _VideosAndTalksState extends State<VideosAndTalks> {
 
-  final Color backgroundColor = const Color(0xFF180828);
-  final Color cardColor = const Color(0xFF28163D);
-  final Color goldColor = const Color(0xFFE9B450);
-  final Color whiteColor = const Color(0xFFFFF5E5);
-
+ 
   int selectedCategory = 0;
 
   final List<String> categories = [
@@ -95,15 +91,7 @@ class _VideosAndTalksState extends State<VideosAndTalks> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'FEATURED VIDEO',
-              style: TextStyle(
-                color:AppColors.primary,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-              ),
-            ),
+            CustomText(text: 'FEATURED VIDEO',color: AppColors.primary,fontSize: 20,),
 
              SizedBox(height: 12),
             InkWell(
@@ -113,11 +101,8 @@ class _VideosAndTalksState extends State<VideosAndTalks> {
                 decoration: BoxDecoration(
                   color:AppColors.cardBackground,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: const Color(0xFF68467E),
-                  ),
+                  border: Border.all(color: const Color(0xFF68467E),),
                 ),
-
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -132,28 +117,16 @@ class _VideosAndTalksState extends State<VideosAndTalks> {
                         fit: BoxFit.cover,
                       ),
                     ),
-
                     Padding(
                       padding: const EdgeInsets.all(14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'Discover the Wisdom \nof Bhagavad Gita',
-                            style: TextStyle(
-                              color:AppColors.primary,
-                              fontSize:20,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          CustomText(text: 'Discover the Wisdom \nof Bhagavad Gita',fontSize: 20,color: AppColors.primary,),
+                         
                            SizedBox(height: 7),
-                          Text(
-                            'Featured • 45:12 min',
-                            style: TextStyle(
-                              color:AppColors.secondary,
-                              fontSize: 15,fontWeight: FontWeight.bold
-                            ),
-                          ),
+                           CustomText(text: 'Featured • 45:12 min',color: AppColors.secondary,fontSize: 15,)
+                         
                         ],
                       ),
                     ),
@@ -176,17 +149,13 @@ class _VideosAndTalksState extends State<VideosAndTalks> {
 
                       child: ChoiceChip(
                         label: Text(categories[index]),
-
                         selected: selectedCategory == index,
-
-                        selectedColor: goldColor,
-
-                        backgroundColor: cardColor,
-
+                        selectedColor:AppColors.secondary,
+                        backgroundColor: AppColors.primary,
                         labelStyle: TextStyle(
                           color: selectedCategory == index
-                              ? backgroundColor
-                              : whiteColor,
+                              ? AppColors.primary
+                              : AppColors.cardBackground,
                           fontWeight: FontWeight.w600,
                         ),
 

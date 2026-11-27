@@ -1,6 +1,7 @@
 
 import 'package:bhagavadgita/appcolors/colors.dart';
 import 'package:bhagavadgita/auth/languagesscreen.dart';
+import 'package:bhagavadgita/auth/loginscreen.dart';
 import 'package:bhagavadgita/reusablewidgets/custonbutton.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -16,7 +17,7 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final PageController pageController = PageController();
-
+int currentPage = 0;
   int currentIndex = 0;
 
   final List<Map<String, dynamic>> onboardingData = [
@@ -71,11 +72,18 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: PageView.builder(
         controller: pageController,
         itemCount: onboardingData.length,
-        onPageChanged: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
+//         onPageChanged: (index) {
+//   setState(() {
+//     currentPage = index;
+//   });
+// },
+onPageChanged: (index) {
+  setState(() {
+    currentPage = index;
+    currentIndex = index;
+  });
+},
+       
         itemBuilder: (context, index) {
        final data = onboardingData[index];
       
@@ -86,22 +94,29 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Container(
                 color: Colors.black.withOpacity(0.45),
               ),
-              Positioned(
-                  top: 40,
-                   right: 20,
-      child: GestureDetector(
-        onTap: () {
-         pageController.animateToPage(
-    onboardingData.length - 1,
-    duration:Duration(milliseconds: 400),
-    curve: Curves.easeInOut,);
-        },
-       
-          child:Text(
-            'Skip',style: TextStyle(color: AppColors.cardBackground,fontSize: 15,fontWeight: FontWeight.bold, ),
+             if (currentPage != onboardingData.length - 1)
+  Positioned(
+    top: 40,
+    right: 20,
+    child: GestureDetector(
+      onTap: () {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) =>LoginScreen(),
           ),
+        );
+      },
+      child: Text(
+        'Skip',
+        style: TextStyle(
+          color: AppColors.cardBackground,
+          fontSize: 15,
+          fontWeight: FontWeight.bold,
         ),
       ),
+    ),
+  ),
     
 
               Padding(

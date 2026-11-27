@@ -31,6 +31,7 @@ void dispose() {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor:Colors.white,                                                                                                                       
       body:Stack(
                 fit: StackFit.expand,
               children: [ Image.asset('assets/images/loginscreen5.jpg',fit: BoxFit.cover,),
@@ -39,7 +40,7 @@ void dispose() {
         children: [
           Spacer(),
          Container(
-            height:450,
+            height:400,
             width: double.infinity,
             decoration: BoxDecoration(color:Colors.white,
               borderRadius: BorderRadius.horizontal(left: Radius.circular(20), right: Radius.circular(20),
@@ -55,7 +56,7 @@ void dispose() {
                   children: [
                     CustomCircleContainer(child: Image.asset('assets/images/logobh.webp', fit: BoxFit.cover,),),
                     SizedBox(height: 5,),
-                    CustomText(text:'Welcome Back',fontSize: 30, ),
+                    CustomText(text:'Welcome Back',fontSize:28, ),
                  SizedBox(height: 10,),
                 
                           CustomTextField(labelText: 'Phone Number',controller:phonenumbercontroller ,
@@ -108,7 +109,7 @@ void dispose() {
                 );
                               },
                               child: CustomText(text: 'Forgot Password',fontSize: 15,color: AppColors.button,))),
-                          SizedBox(height: 30,),
+                          SizedBox(height:25,),
                           CustomButton(text: 'Login', onPressed:(){
                                          
                           if (_formKey.currentState!.validate()) {
@@ -123,7 +124,7 @@ void dispose() {
                          Navigator.pushReplacement(
   context,
   MaterialPageRoute(
-    builder: (context) =>OtpScreen())
+    builder: (context) =>MainScreen())
 );
                 }
                                         }, fontSize:20, borderRadius:25,
@@ -144,6 +145,9 @@ void dispose() {
                                             }, child:Text('Register',style: TextStyle(color: AppColors.button,fontSize: 18,fontWeight: FontWeight.bold),))
                                           ],
                                         ),
+                                        SizedBox(height: 20,),
+
+
                                         
                 ],),
               ),

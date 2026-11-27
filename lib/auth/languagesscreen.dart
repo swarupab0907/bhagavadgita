@@ -25,69 +25,71 @@ class _LanguageScreenState extends State<LanguageScreen> {
         child: SizedBox(
           width: double.infinity,
           child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CustomCircleContainer(child: Image.asset('assets/images/logobh.webp', fit: BoxFit.cover,) ),
-                          
-                            SizedBox(height: 20),
-                            CustomText(
-                              text: 'BHAGVAD GITA', fontSize: 25, color: AppColors.button,
-                            ),
-                            SizedBox(height: 5),
-                            CustomText(
-                              text: 'Choose Your Language', fontSize: 20, color: AppColors.heading,
-                            ),
-
-                            SizedBox(height: 25),
-                             LanguageOption(language: 'English', icon: Icons.language,
-                               isSelected: selectedLanguage == 'English',
-                               onTap: () {
-                                 setState(() {
-                                       selectedLanguage = 'English';
-                                        });
-                                        },
-                                            ),
+            child:SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  CustomCircleContainer(child: Image.asset('assets/images/logobh.webp', fit: BoxFit.cover,) ),
+                            
                               SizedBox(height: 15),
-                                 LanguageOption(
-                                language: 'తెలుగు (Telugu)',icon: Icons.translate,
-                                  isSelected: selectedLanguage == 'Telugu',
-                                    onTap: () {
-                                     setState(() {
-                                         selectedLanguage = 'Telugu';
-                                            });
-                                     },
-                                          ),
-                                  SizedBox(height: 15),
-
+                              CustomText(
+                                text: 'BHAGVAD GITA', fontSize: 25, color: AppColors.button,
+                              ),
+                              SizedBox(height: 5),
+                              CustomText(
+                                text: 'Choose Your Language', fontSize: 20, color: AppColors.heading,
+                              ),
+              
+                              SizedBox(height: 20),
+                               LanguageOption(language: 'English', icon: Icons.language,
+                                 isSelected: selectedLanguage == 'English',
+                                 onTap: () {
+                                   setState(() {
+                                         selectedLanguage = 'English';
+                                          });
+                                          },
+                                              ),
+                                SizedBox(height: 15),
                                    LanguageOption(
-                                         language: 'हिंदी (Hindi)',icon: Icons.translate,
-                                          isSelected: selectedLanguage == 'Hindi',
-                                              onTap: () {
-                                              setState(() {
-                                              selectedLanguage = 'Hindi';
-                                                   });
-                                                },
-                                           ),
-
-                                   SizedBox(height: 15),
-
-                                  LanguageOption(
-                                       language: 'संस्कृत (Sanskrit)', icon: Icons.translate,
-                                         isSelected: selectedLanguage == 'Sanskrit',
-                                        onTap: () {
+                                  language: 'తెలుగు (Telugu)',icon: Icons.translate,
+                                    isSelected: selectedLanguage == 'Telugu',
+                                      onTap: () {
                                        setState(() {
-                                         selectedLanguage = 'Sanskrit';
-                                                   });
+                                           selectedLanguage = 'Telugu';
+                                              });
                                        },
-                                      ),
-                                      SizedBox(height: 50),
-                                      CustomButton(text: 'Continue', onPressed:(){
-                                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
-                                      }, fontSize:20, borderRadius:25,
-                                      )
-                               
-            ],),
+                                            ),
+                                    SizedBox(height: 15),
+              
+                                     LanguageOption(
+                                           language: 'हिंदी (Hindi)',icon: Icons.translate,
+                                            isSelected: selectedLanguage == 'Hindi',
+                                                onTap: () {
+                                                setState(() {
+                                                selectedLanguage = 'Hindi';
+                                                     });
+                                                  },
+                                             ),
+              
+                                     SizedBox(height: 15),
+              
+                                    LanguageOption(
+                                         language: 'संस्कृत (Sanskrit)', icon: Icons.translate,
+                                           isSelected: selectedLanguage == 'Sanskrit',
+                                          onTap: () {
+                                         setState(() {
+                                           selectedLanguage = 'Sanskrit';
+                                                     });
+                                         },
+                                        ),
+                                        SizedBox(height: 50),
+                                        CustomButton(text: 'Continue', onPressed:(){
+                                          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
+                                        }, fontSize:20, borderRadius:25,
+                                        )
+                                 
+              ],),
+            ),
           ),
         ),
       )

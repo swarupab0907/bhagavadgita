@@ -6,6 +6,7 @@ import 'package:bhagavadgita/resource/resource.dart';
 import 'package:bhagavadgita/resource/videosandtalks.dart';
 import 'package:bhagavadgita/reusablewidgets/logowidget.dart';
 import 'package:bhagavadgita/reusablewidgets/textwidget.dart';
+import 'package:bhagavadgita/reusablewidgets/wisdomoflife.dart';
 import 'package:bhagavadgita/screens/notificationsscreen.dart';
 import 'package:bhagavadgita/screens/searchscreen.dart';
 import 'package:bhagavadgita/settings/aboutus.dart';
@@ -82,46 +83,134 @@ Set<int> savedSlokas = {};
       'lesson':
           'Your true self is eternal. Do not fear temporary changes in life.',
     },
-    // {
-    //   'chapter': 'CHAPTER 2',
-    //   'verse': 'VERSE 23',
-    //   'number': '2.23',
-    //   'image': 'assets/images/sloka_bg2.jpg',
-    //   'sloka':
-    //       'नैनं छिन्दन्ति शस्त्राणि\nनैनं दहति पावकः ।',
-    //   'transliteration':
-    //       'nainaṁ chindanti śastrāṇi',
-    //   'meaning':
-    //       'ఆత్మను ఆయుధాలు ఛేదించలేవు. '
-    //       'అగ్ని దహించలేదు. ఆత్మకు నాశనం లేదు.',
-    //   'lesson':
-    //       'Your inner strength cannot be destroyed by external challenges.',
-    // },
   ];
 //----------wisdom of life
-final List<Map<String, dynamic>> categories = const [
-    {
-      'title': 'Stress & Anxiety',
-      'subtitle': 'Discover peace within yourself',
-      'icon': Icons.waves,
-    },
-    {
-      'title': 'Self-Confidence',
-      'subtitle': 'Believe in your inner strength',
-      'icon': Icons.landscape,
-    },
-    {
-      'title': 'Relationships',
-      'subtitle': 'Build meaningful connections',
-      'icon': Icons.favorite_outline,
-    },
-    {
-      'title': 'Decision Making',
-      'subtitle': 'Choose your path with clarity',
-      'icon': Icons.balance,
-    },
-  ];
-  
+// final List<Map<String, dynamic>> categories = const [
+//     {
+//       'title': 'Stress & Anxiety',
+//       'subtitle': 'Discover peace within yourself',
+//       'icon': Icons.waves,
+//     },
+//     {
+//       'title': 'Self-Confidence',
+//       'subtitle': 'Believe in your inner strength',
+//       'icon': Icons.landscape,
+//     },
+//     {
+//       'title': 'Relationships',
+//       'subtitle': 'Build meaningful connections',
+//       'icon': Icons.favorite_outline,
+//     },
+//     {
+//       'title': 'Decision Making',
+//       'subtitle': 'Choose your path with clarity',
+//       'icon': Icons.balance,
+//     },
+//   ];
+  //--------------------wisdom of life
+
+final List<Map<String, dynamic>> categories1 = [
+
+  {
+    'icon': Icons.waves,
+    'title': 'Stress & Anxiety',
+    'subtitle': 'Discover peace within yourself',
+     'image': 'assets/images/wisdomoflife1.png',
+
+    'verses': [
+      WisdomVerse(
+        chapter: 'CHAPTER 2 · VERSE 14',
+        sloka: 'మాత్రాస్పర్శాస్తు కౌంతేయ శీతోష్ణసుఖదుఃఖదాః।',
+        meaning: 'Sensory experiences produce heat and cold, pleasure and pain.',
+        message: 'Pleasure and pain are temporary. Practice patience.',
+      ),
+
+      WisdomVerse(
+        chapter: 'CHAPTER 2 · VERSE 56',
+        sloka: 'దుఃఖేష్వనుద్విగ్నమనాః సుఖేషు విగతస్పృహః।',
+        meaning: 'One whose mind is not disturbed by sorrow is steady in wisdom.',
+        message: 'Remain calm without being controlled by fear or anger.',
+      ),
+    ],
+  },
+
+  {
+    'icon': Icons.favorite,
+    'title': 'Self-Confidence',
+    'subtitle': 'Believe in your inner strength',
+     'image': 'assets/images/wisdomoflife2.jpeg',
+
+    'verses': [
+      WisdomVerse(
+        chapter: 'CHAPTER 2 · VERSE 3',
+        sloka: 'క్లైబ్యం మా స్మ గమః పార్థ నైతత్త్వయ్యుపపద్యతే।',
+        meaning: 'Do not yield to weakness, O Arjuna. Give up weakness and arise.',
+        message: 'Courage means rising above fear and doing what is right.',
+      ),
+
+      WisdomVerse(
+        chapter: 'CHAPTER 6 · VERSE 5',
+        sloka: 'ఉద్ధరేదాత్మనాత్మానం నాత్మానమవసాదయేత్।',
+        meaning: 'One should uplift oneself through one’s own mind.',
+        message: 'Your thoughts can strengthen you. Train your mind.',
+      ),
+    ],
+  },
+
+
+{
+  'icon': Icons.people_alt_rounded,
+  'title': 'Relationships',
+  'subtitle': 'Build meaningful bonds with love',
+   'image': 'assets/images/wisdomoflife3.jpeg',
+
+  'verses': [
+    WisdomVerse(
+      chapter: 'CHAPTER 12 · VERSE 13',
+      sloka: 'अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च । '
+          'निर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥',
+      meaning: 'One who has no hatred toward any being, who is friendly and compassionate, free from possessiveness and ego, balanced in pleasure and pain, and forgiving.',
+      message: 'Compassion, humility, forgiveness, and emotional balance define a noble person.',
+    ),
+
+    WisdomVerse(
+      chapter: 'CHAPTER 16 · VERSE 2',
+      sloka: 'अहिंसा सत्यमक्रोधस्त्यागः शान्तिरपैशुनम् । '
+          'दया भूतेष्वलोलुप्त्वं मार्दवं ह्रीरचापलम् ॥',
+      meaning: 'Nonviolence, truthfulness, freedom from anger, renunciation, peace, absence of fault-finding, compassion toward beings, lack of greed, gentleness, modesty, and steadiness are divine qualities.',
+      message: 'Treat others with compassion, patience, truthfulness, and humility.',
+    ),
+  ],
+},
+
+
+{
+  'icon': Icons.psychology_alt_rounded,
+  'title': 'Decision Making',
+  'subtitle': 'Choose wisely with clarity',
+   'image': 'assets/images/wisdomoflife4.jpeg',
+
+  'verses': [
+    WisdomVerse(
+      chapter: 'CHAPTER 2 · VERSE 47',
+      sloka: 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । '
+          'मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥',
+      meaning: 'You have a right to perform your duty, but not to the fruits of your actions. Do not consider yourself the cause of the results, and do not become attached to inaction.',
+      message: 'Focus on sincere effort, not anxiety about results. This is one of the most important principles of the Gita.',
+    ),
+
+    WisdomVerse(
+      chapter: 'CHAPTER 2 · VERSE 50',
+      sloka: 'बुद्धियुक्तो जहातीह उभे सुकृतदुष्कृते । '
+          'तस्माद्योगाय युज्यस्व योगः कर्मसु कौशलम् ॥',
+      meaning: 'One who is united with wisdom gives up both good and bad reactions. Therefore, dedicate yourself to yoga, which is skillfulness in action.',
+      message: 'Wise action is not merely doing more; it is acting with awareness, balance, and responsibility.',
+    ),
+  ],
+},
+
+];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -156,7 +245,7 @@ final List<Map<String, dynamic>> categories = const [
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-        height: 40,
+        height:30,
         padding: const EdgeInsets.symmetric(horizontal:8),
         decoration: BoxDecoration(
           color: AppColors.cardBackground,
@@ -187,10 +276,10 @@ final List<Map<String, dynamic>> categories = const [
           onChanged: (value) {
             setState(() {
               selectedLanguage = value!;
-            });
+               });
           },
         ),
-            ),
+        ),
           ],
         ),
           ],
@@ -226,7 +315,7 @@ final List<Map<String, dynamic>> categories = const [
       child: Image.asset(
         'assets/images/homescreenbanner1.png',
         height:90,
-      width:152,
+      width:170,
         fit: BoxFit.cover,
       ),
     ),
@@ -454,56 +543,76 @@ SizedBox(
             ),
           ],
         ),
-        //CustomText(text: "Find answers to life's challenges through Gita wisdom.",color:AppColors.primary,fontSize: 15),
          SizedBox(height:10),
         SizedBox(
           height: 280,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            itemCount: categories.length,
+            itemCount: categories1.length,
             itemBuilder: (context, index) {
-              final category = categories[index];
-              return Container(
-                width: 270,
-                margin: const EdgeInsets.only(right: 12),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(color:AppColors.cardBackground, borderRadius: BorderRadius.circular(20),
-                   border: Border.all(color: AppColors.primary,width: 2
+              final category = categories1[index];
+              return GestureDetector(
+                 onTap: () {
+    WisdomPopup.show(
+      context: context,
+      title: category['title'],
+      verses: category['verses'],
+    );
+  },
+                child: Container(
+                  width: 270,
+                  margin: const EdgeInsets.only(right: 12),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(color:AppColors.cardBackground, borderRadius: BorderRadius.circular(20),
+                     border: Border.all(color: AppColors.primary,width: 2
+                      ),
+                      gradient: const LinearGradient(
+    begin: Alignment.bottomLeft,
+    end: Alignment.topRight,
+    colors: [
+      Color(0xE6180828),
+      Color(0x80180828),
+      Color(0x30180828),
+    ],
+  ),
+                      image: DecorationImage(
+    image: AssetImage(category['image']),opacity: 0.4,
+    fit: BoxFit.cover,),
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment:MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          height: 48,
-                          width: 48,
-                          decoration: BoxDecoration(color: AppColors.primary,borderRadius: BorderRadius.circular(15),),
-                          child: Icon(category['icon'],
-                            color:AppColors.cardBackground,size: 25,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            height: 48,
+                            width: 48,
+                            decoration: BoxDecoration(color: AppColors.primary,borderRadius: BorderRadius.circular(15),),
+                            child: Icon(category['icon'],
+                              color:AppColors.cardBackground,size: 25,
+                            ),
                           ),
-                        ),
-                        CustomText(text:'0${index + 1}',fontSize: 18,color: AppColors.button, ),
-                      ],
-                    ),
-                    Spacer(),
-                    CustomText(text: category['title'],fontSize: 22,color: AppColors.primary,),
-                   SizedBox(height: 7),
-                   CustomText(text: category['subtitle'],fontSize: 15,color: AppColors.button,),
-
-                     SizedBox(height: 12),
-                     Row(
-                      children: [
-                        CustomText(text: 'Explore Wisdom',fontSize: 15,color:AppColors.secondary,),
-                        
-                        SizedBox(width: 5),
-                        Icon(Icons.arrow_forward,color: Color(0xFFE9B450),size: 15,
-                        ),
-                      ],
-                    ),
-                  ],
+                          CustomText(text:'0${index + 1}',fontSize: 18,color: AppColors.button, ),
+                        ],
+                      ),
+                      Spacer(),
+                      CustomText(text: category['title'],fontSize: 22,color: AppColors.cardBackground,),
+                     SizedBox(height: 7),
+                     CustomText(text: category['subtitle'],fontSize: 15,color: AppColors.primary,),
+                
+                       SizedBox(height: 12),
+                       Row(
+                        children: [
+                          CustomText(text: 'Explore Wisdom',fontSize: 15,color:AppColors.secondary,),
+                          
+                          SizedBox(width: 5),
+                          Icon(Icons.arrow_forward,color: AppColors.secondary,size: 15,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               );
             },

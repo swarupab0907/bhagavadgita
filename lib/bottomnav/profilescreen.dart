@@ -1,10 +1,12 @@
 import 'package:bhagavadgita/appcolors/colors.dart';
+import 'package:bhagavadgita/auth/loginscreen.dart';
 import 'package:bhagavadgita/myprofilescreens/editprofile.dart';
 import 'package:bhagavadgita/myprofilescreens/readinghistory.dart';
 import 'package:bhagavadgita/myprofilescreens/savedslokas.dart';
 import 'package:bhagavadgita/myprofilescreens/settings.dart';
 import 'package:bhagavadgita/reusablewidgets/textwidget.dart';
 import 'package:bhagavadgita/slokas/chaptersinsideslokas1.dart';
+import 'package:bhagavadgita/slokas/slokasscreen2.dart';
 import 'package:flutter/material.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -31,7 +33,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         backgroundColor:AppColors.cardBackground,
         elevation: 0,
        leading: IconButton(
-  onPressed: widget.onBackTap,//In state ful widget we call like this
+  onPressed:
+  //  (){
+  //   Navigator.push(context, MaterialPageRoute(builder: (context)=>SlokasScreen(chapter: ,)));
+  // },
+  widget.onBackTap,//In state ful widget we call like this,
   icon: const Icon(Icons.arrow_back),
 ),
         centerTitle: true,
@@ -238,11 +244,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pop(context);
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>LoginScreen()));
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
-                      foregroundColor: Colors.white,
+                      //sforegroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
